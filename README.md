@@ -1,3 +1,17 @@
+---
+title: bugfix-env
+emoji: 🐛
+colorFrom: blue
+colorTo: green
+sdk: docker
+pinned: false
+tags:
+  - openenv
+  - code
+  - debugging
+  - software-engineering
+---
+
 # bugfix-env
 
 ## Description
