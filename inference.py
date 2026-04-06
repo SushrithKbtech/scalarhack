@@ -7,7 +7,7 @@ from openai import OpenAI
 
 API_BASE_URL = os.getenv("API_BASE_URL", "https://router.huggingface.co/v1")
 MODEL_NAME = os.getenv("MODEL_NAME", "Qwen/Qwen2.5-72B-Instruct")
-HF_TOKEN = os.getenv("HF_TOKEN")
+HF_TOKEN = os.getenv("HF_TOKEN") or os.getenv("API_KEY")
 # Optional - if you use from_docker_image():
 LOCAL_IMAGE_NAME = os.getenv("LOCAL_IMAGE_NAME")
 ENV_BASE_URL = os.getenv("ENV_BASE_URL", "http://localhost:7860")
@@ -140,8 +140,8 @@ def run_task(client: OpenAI, task_id: str):
         score = min(max(score, 0.0), 1.0)
         success = score >= SUCCESS_SCORE_THRESHOLD
 
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[DEBUG] Task {task_id} failed: {e}", flush=True)
 
     finally:
         try:
@@ -155,7 +155,7 @@ def run_task(client: OpenAI, task_id: str):
 
 def main():
     if not HF_TOKEN:
-        raise RuntimeError("HF_TOKEN environment variable is required")
+        raise RuntimeError("HF_TOKEN or API_KEY environment variable is required")
     client = OpenAI(base_url=API_BASE_URL, api_key=HF_TOKEN)
     for task_id in TASKS:
         run_task(client, task_id)
