@@ -157,7 +157,7 @@ class BugFixEnv:
                 feedback = f"{feedback} Fix the remaining failing tests."
 
         return BugFixReward(
-            score=max(0.0, min(score, 1.0)),
+            score=max(0.01, min(score, 0.99)),
             tests_passed=tests_passed,
             tests_total=tests_total,
             feedback=feedback,
