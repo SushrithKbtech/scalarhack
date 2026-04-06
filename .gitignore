@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.bugfix_env_tmp/
+.uv-cache/
+pytest-cache-files-*/
+server-runtime.log
+server-runtime.err.log

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bugfix-env"
+version = "1.0.0"
+description = "OpenEnv environment where AI agents localize and fix bugs in Python code"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2.0",
+    "pytest",
+    "openai",
+    "python-dotenv",
+    "requests",
+    "httpx",
+    "openenv-core[core]>=0.2.2",
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = ["bugfix_env", "bugfix_env.tasks", "api", "server"]

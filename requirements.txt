@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic>=2.0
+pytest
+openai
+python-dotenv
+requests
+httpx
+openenv-core[core]>=0.2.2

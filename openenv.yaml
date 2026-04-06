@@ -1,0 +1,32 @@
+spec_version: 1
+name: bugfix-env
+version: "1.0.0"
+type: space
+runtime: fastapi
+app: server.app:app
+port: 7860
+description: "OpenEnv environment where AI agents localize and fix bugs in Python code"
+author: ""
+tags:
+  - code
+  - debugging
+  - software-engineering
+  - openenv
+observation_space: "Buggy Python source code, natural language bug report, and test suite"
+action_space: "Patched Python source code and optional explanation"
+reward_range:
+  - 0.0
+  - 1.0
+tasks:
+  - id: easy
+    description: "Fix a single arithmetic bug in a math utility function"
+    difficulty: easy
+    max_steps: 3
+  - id: medium
+    description: "Fix two bugs in a BankAccount class"
+    difficulty: medium
+    max_steps: 5
+  - id: hard
+    description: "Fix three bugs in a TaskScheduler class"
+    difficulty: hard
+    max_steps: 7
